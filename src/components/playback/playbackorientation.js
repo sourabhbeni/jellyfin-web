@@ -17,7 +17,7 @@ Events.on(playbackManager, 'playbackstart', function (e, player) {
     const isLocalVideo = player.isLocalPlayer && !player.isExternalPlayer && playbackManager.isPlayingVideo(player);
 
     if (isLocalVideo && layoutManager.mobile) {
-        const lockOrientation = window.screen.lockOrientation || window.screen.mozLockOrientation || window.screen.msLockOrientation || (window.screen.orientation?.lock);
+        const lockOrientation = window.screen.lockOrientation?.bind(window.screen) || window.screen.mozLockOrientation?.bind(window.screen) || window.screen.msLockOrientation?.bind(window.screen) || window.screen.orientation?.lock?.bind(window.screen.orientation);
 
         if (lockOrientation) {
             try {
@@ -37,7 +37,7 @@ Events.on(playbackManager, 'playbackstart', function (e, player) {
 
 Events.on(playbackManager, 'playbackstop', function (e, playbackStopInfo) {
     if (orientationLocked && !playbackStopInfo.nextMediaType) {
-        const unlockOrientation = window.screen.unlockOrientation || window.screen.mozUnlockOrientation || window.screen.msUnlockOrientation || (window.screen.orientation?.unlock);
+        const unlockOrientation = window.screen.unlockOrientation?.bind(window.screen) || window.screen.mozUnlockOrientation?.bind(window.screen) || window.screen.msUnlockOrientation?.bind(window.screen) || window.screen.orientation?.unlock?.bind(window.screen.orientation);
 
         if (unlockOrientation) {
             try {
